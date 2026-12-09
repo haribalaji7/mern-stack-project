@@ -1,16 +1,13 @@
 import fs from 'fs/promises';
 import path from 'path';
-import { fileURLToPath } from 'url';
 import bcrypt from 'bcryptjs';
 import User from '../models/User.js';
 import Job from '../models/Job.js';
 import Application from '../models/Application.js';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+import { uploadsRoot } from '../utils/uploadResume.js';
 
 const createSampleResumePDF = async () => {
-  const resumesDir = path.join(__dirname, '../../uploads/resumes');
+  const resumesDir = path.join(uploadsRoot, 'resumes');
   await fs.mkdir(resumesDir, { recursive: true });
   const filePath = path.join(resumesDir, 'alex_johnson_resume.pdf');
 

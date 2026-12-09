@@ -13,3 +13,5 @@ coverage/
 .idea/
 .qodo/
 server/uploads/
+
+.vercel
