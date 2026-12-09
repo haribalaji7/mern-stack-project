@@ -27,13 +27,10 @@ const connectDB = async () => {
       await seedDemoDataIfEmpty();
       return conn;
     } catch (error) {
-      if (process.env.VERCEL || process.env.NODE_ENV === 'production') {
+      if (process.env.VERCEL || process.env.RENDER || process.env.NODE_ENV === 'production') {
         connectionPromise = null;
         console.error(`MongoDB Connection Error: ${error.message}`);
-        if (process.env.VERCEL) {
-          throw error;
-        }
-        process.exit(1);
+        throw error;
       }
 
       console.warn(`Local MongoDB unavailable (${error.message}). Starting in-memory MongoDB for development...`);

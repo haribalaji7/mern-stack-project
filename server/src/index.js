@@ -55,7 +55,11 @@ app.get('/api/health', (req, res) => {
   res.json({
     status: 'ok',
     message: 'Internship Portal API is running',
-    env: process.env.VERCEL ? 'vercel' : (process.env.NODE_ENV || 'development'),
+    env: process.env.VERCEL
+      ? 'vercel'
+      : process.env.RENDER
+      ? 'render'
+      : (process.env.NODE_ENV || 'development'),
     dbConfigured: Boolean(process.env.MONGO_URI),
   });
 });
@@ -78,7 +82,9 @@ app.use('/api/applications', applicationRoutes);
 app.use(errorHandler);
 
 if (!process.env.VERCEL) {
-  connectDB();
+  connectDB().catch((err) => {
+    console.error(`Initial DB connection deferred: ${err.message}`);
+  });
   const PORT = process.env.PORT || 5000;
   app.listen(PORT, () => {
     console.log(`Server running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
